@@ -14,7 +14,9 @@ run_sequence: !!omap
   - 3: 'fill_data'
   - 4: 'harmonize'
   - 5: 'sort_alphabetically'
-  - 6: 'write_tsv'
+  - 6: 'check_ambiguous_snps'
+  - 7: 'write_tsv'
+  - 8: 'write_parquet'
 
 
 steps:
@@ -43,6 +45,11 @@ steps:
   sort_alphabetically:
     params:
       run: True
+  check_ambiguous_snps:
+    params:
+      run: True
+      workspace: "outputs"
+      workspace_subfolder: True
   write_tsv:
     params:
       run: True
@@ -56,9 +63,18 @@ steps:
           method: "gzip"
           compresslevel: 1
           mtime: 1
+  write_parquet:
+    params:
+      run: True
+      workspace: "outputs"
+      workspace_subfolder: True
+    gl_params:
+      fmt: "gwaslab"
+      tab_fmt: "parquet"
+      to_tabular_kwargs:
+        row_group_size: 65536
 
-
-# Filename transformation, e.g.: seq.10000.28.fastGWA
+# Filename transformation, e.g.: bgeno_assoc_phen_seq.21524.14_res.fastGWA
 filename_mask: [ True, True, True, False]
 filename_sep: '.'
 

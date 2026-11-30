@@ -52,7 +52,7 @@ steps:
       sig_level: 5e-8
 
 
-# Filename transformation, e.g.: seq.10000.28.gwaslab.tsv.gz
+# Filename transformation, e.g.: bgeno_assoc_phen_seq.21524.14_res.gwaslab.tsv.gz
 filename_mask: [ True, True, True, False, False, False]
 filename_sep: '.'
 

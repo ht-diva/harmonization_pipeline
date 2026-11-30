@@ -13,7 +13,8 @@ run_sequence: !!omap
   - 2: 'infer_build'
   - 3: 'fill_data'
   - 4: 'harmonize'
-  - 6: 'sort_alphabetically'
+  - 5: 'sort_alphabetically'
+  - 6: 'check_ambiguous_snps'
   - 7: 'write_snp_mapping'
 
 steps:
@@ -42,6 +43,11 @@ steps:
   sort_alphabetically:
     params:
       run: True
+  check_ambiguous_snps:
+    params:
+      run: True
+      workspace: "snp_mapping"
+      workspace_subfolder: False
   write_snp_mapping: # see https://cloufield.github.io/gwaslab/Standardization/
     params:
       run: True
@@ -50,7 +56,7 @@ steps:
     gl_params:
       fmt: "snp_mapping"
 
-# Filename transformation, e.g.: seq.10000.28.fastGWA
+# Filename transformation, e.g.: bgeno_assoc_phen_seq.21524.14_res.fastGWA
 filename_mask: [ True, True, True, False]
 filename_sep: '.'
 
