@@ -1,0 +1,33 @@
+run:
+  pre_filtering_and_harmonization: False
+  harmonization: True
+  harmonization_and_post_filtering: False
+  summarize: True
+  delivery: False
+
+
+# Paths
+# test: config/small_test_believe_olink.tsv
+# full: config/sumstats_from_believe_olink.tsv
+sumstats_path: config/sumstats_from_believe_olink.tsv
+sumstats_suffix: ".fastGWA.gz" # Suffix of input summary statistics files (check in sumstats_path)
+dest_path: "/project/cdh/believe_olink/results"
+workspace_path: ../results
+sumstats_sep: "\t"
+
+# Common parameters
+input_format: &iformat "fastgwa" # Input format of summary
+output_formats:
+  - tsv.gz
+  - parquet
+
+params:
+  harmonize_sumstats:
+    input_format: *iformat
+    config_file: "config/config_harmonize_sumstats.yml"
+  summarize_sumstats:
+    input_format: "gwaslab"
+    config_file: "config/config_summarize_sumstats.yml"
+  snp_mapping:
+    input_format: *iformat
+    config_file: "config/config_snp_mapping.yml"
