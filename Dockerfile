@@ -1,10 +1,6 @@
 FROM condaforge/mambaforge:latest
 LABEL io.github.snakemake.containerized="true"
-LABEL io.github.snakemake.conda_env_hash="de68a0eafdbfb563c509a89d0d4eb801b7195789b9c6f03112703e691a66828f"
-
-ENV DEBIAN_FRONTEND=noninteractive
-RUN apt update && apt install -y build-essential libz-dev && rm -rf /var/lib/apt/lists/*
-
+LABEL io.github.snakemake.conda_env_hash="e03a6f7424deb6d33131ee7495d77f4e04b676944f8d4acc59958fc547c2e76e"
 
 # Step 1: Retrieve conda environments
 
@@ -84,7 +80,7 @@ COPY workflow/envs/filtering.yaml /conda-envs/31fc19a9498faffb09aa18f9246db95e/e
 
 # Conda environment:
 #   source: workflow/envs/gwaspipe.yaml
-#   prefix: /conda-envs/9c37b55c5e4cc26cc29765cd6e424b6d
+#   prefix: /conda-envs/f4b4238452c221e1f62720dc089d48e8
 #   name: gwaspipe
 #   channels:
 #     - conda-forge
@@ -94,9 +90,9 @@ COPY workflow/envs/filtering.yaml /conda-envs/31fc19a9498faffb09aa18f9246db95e/e
 #     - pip
 #     - mscorefonts
 #     - pip:
-#         - git+https://github.com/ht-diva/gwaspipe.git@7f7533b
-RUN mkdir -p /conda-envs/9c37b55c5e4cc26cc29765cd6e424b6d
-COPY workflow/envs/gwaspipe.yaml /conda-envs/9c37b55c5e4cc26cc29765cd6e424b6d/environment.yaml
+#         - git+https://github.com/ht-diva/gwaspipe.git@a869fdb
+RUN mkdir -p /conda-envs/f4b4238452c221e1f62720dc089d48e8
+COPY workflow/envs/gwaspipe.yaml /conda-envs/f4b4238452c221e1f62720dc089d48e8/environment.yaml
 
 # Conda environment:
 #   source: workflow/envs/liftover_bcftools.yaml
@@ -119,6 +115,6 @@ RUN mamba env create --prefix /conda-envs/6e056d31662ab0bd2fd3fba49416042f --fil
     mamba env create --prefix /conda-envs/20b7f0f77b859d9ac85875e0e8e2c471 --file /conda-envs/20b7f0f77b859d9ac85875e0e8e2c471/environment.yaml && \
     mamba env create --prefix /conda-envs/1952d8a40f9d550db08b42e8de561992 --file /conda-envs/1952d8a40f9d550db08b42e8de561992/environment.yaml && \
     mamba env create --prefix /conda-envs/31fc19a9498faffb09aa18f9246db95e --file /conda-envs/31fc19a9498faffb09aa18f9246db95e/environment.yaml && \
-    mamba env create --prefix /conda-envs/9c37b55c5e4cc26cc29765cd6e424b6d --file /conda-envs/9c37b55c5e4cc26cc29765cd6e424b6d/environment.yaml && \
+    mamba env create --prefix /conda-envs/f4b4238452c221e1f62720dc089d48e8 --file /conda-envs/f4b4238452c221e1f62720dc089d48e8/environment.yaml && \
     mamba env create --prefix /conda-envs/bb7d3ca556579c4e816225676dfd5175 --file /conda-envs/bb7d3ca556579c4e816225676dfd5175/environment.yaml && \
     mamba clean --all -y

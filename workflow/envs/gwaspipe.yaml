@@ -7,4 +7,4 @@ dependencies:
   - pip
   - mscorefonts
   - pip:
-      - git+https://github.com/ht-diva/gwaspipe.git@7f7533b
+      - git+https://github.com/ht-diva/gwaspipe.git@a869fdb
